@@ -1,11 +1,11 @@
 """Command-line frontend for the educational VM assembler."""
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 from assembler import assemble
+from codec import encode_program
 
 
 def parse_args() -> argparse.Namespace:
@@ -22,23 +22,14 @@ def main() -> int:
     args = parse_args()
     try:
         instructions = assemble(args.source)
-        payload = [instruction.as_dict() for instruction in instructions]
-        Path(args.output).write_text(
-            json.dumps(payload, indent=2) + "\n", encoding="utf-8"
-        )
+        machine_code = encode_program(instructions)
+        Path(args.output).write_bytes(machine_code)
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
     if args.test:
-        for instruction in instructions:
-            fields = {"A": instruction.opcode}
-            fields.update(
-                {chr(66 + index): value for index, (_, value)
-                 in enumerate(instruction.operands)}
-            )
-            print(fields)
-    else:
-        print(f"Assembled {len(instructions)} instructions")
+        print(" ".join(f"0x{byte:02X}" for byte in machine_code))
+    print(f"Assembled {len(instructions)} instructions")
     return 0
 
 
