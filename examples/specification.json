@@ -1,0 +1,6 @@
+[
+  {"op": "load_const", "register": 6, "constant": 615},
+  {"op": "read_mem", "offset": 244, "destination": 2, "base": 2},
+  {"op": "store_mem", "source": 1, "address_register": 0},
+  {"op": "xor", "base": 0, "destination": 7, "offset": 29}
+]
