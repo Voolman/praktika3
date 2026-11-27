@@ -32,6 +32,13 @@ class InterpreterTests(unittest.TestCase):
                 "address,value", "7,3", "8,4", "9,5"
             ])
 
+    def test_xor_saves_result_to_memory(self):
+        root = Path(__file__).resolve().parents[1]
+        instructions = assemble(root / "examples" / "xor.json")
+        machine = VirtualMachine(encode_program(instructions))
+        machine.run()
+        self.assertEqual(machine.memory[230], 255)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -29,7 +29,8 @@ class VirtualMachine:
             address = self.registers[fields["C"]]
             self.memory[address] = self.registers[fields["B"]]
         elif operation == "xor":
-            raise ValueError("XOR execution is introduced in stage 4")
+            address = self.registers[fields["B"]] + fields["D"]
+            self.registers[fields["C"]] ^= self.memory[address]
 
     def run(self) -> None:
         """Decode and execute instructions until the input bytes are consumed."""

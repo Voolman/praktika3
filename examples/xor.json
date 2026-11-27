@@ -1,0 +1,9 @@
+[
+  {"op": "load_const", "register": 0, "constant": 229},
+  {"op": "load_const", "register": 1, "constant": 230},
+  {"op": "load_const", "register": 7, "constant": 85},
+  {"op": "load_const", "register": 2, "constant": 170},
+  {"op": "store_mem", "source": 2, "address_register": 0},
+  {"op": "xor", "base": 0, "destination": 7, "offset": 0},
+  {"op": "store_mem", "source": 7, "address_register": 1}
+]
