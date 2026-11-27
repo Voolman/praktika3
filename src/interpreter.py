@@ -1,0 +1,80 @@
+"""Interpreter for the educational VM instruction set."""
+
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+from codec import decode_instruction
+
+
+class VirtualMachine:
+    """Execute machine code against one unified byte-addressed memory."""
+
+    def __init__(self, program: bytes, memory_size: int = 65536):
+        self.memory = [0] * memory_size
+        self.memory[:len(program)] = program
+        self.registers = [0] * 8
+        self.program = program
+        self.pc = 0
+
+    def execute_one(self, operation: str, fields: dict[str, int]) -> None:
+        """Execute one decoded instruction and update registers or memory."""
+        if operation == "load_const":
+            self.registers[fields["B"]] = fields["C"]
+        elif operation == "read_mem":
+            address = self.registers[fields["D"]] + fields["B"]
+            self.registers[fields["C"]] = self.memory[address]
+        elif operation == "store_mem":
+            address = self.registers[fields["C"]]
+            self.memory[address] = self.registers[fields["B"]]
+        elif operation == "xor":
+            raise ValueError("XOR execution is introduced in stage 4")
+
+    def run(self) -> None:
+        """Decode and execute instructions until the input bytes are consumed."""
+        while self.pc < len(self.program):
+            fields, next_pc = decode_instruction(self.program, self.pc)
+            operation = fields.pop("op")
+            self.execute_one(operation, fields)
+            self.pc = next_pc
+
+
+def write_csv(memory: list[int], path: str, start: int, end: int) -> None:
+    """Write the inclusive selected memory range as address/value CSV."""
+    if start < 0 or end < start or end >= len(memory):
+        raise ValueError("Invalid dump range")
+    with Path(path).open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output)
+        writer.writerow(["address", "value"])
+        writer.writerows((address, memory[address])
+                         for address in range(start, end + 1))
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse input program, dump destination, and inclusive address bounds."""
+    parser = argparse.ArgumentParser(description="Run a binary UVM program")
+    parser.add_argument("program")
+    parser.add_argument("dump")
+    parser.add_argument("start", type=int)
+    parser.add_argument("end", type=int)
+    return parser.parse_args()
+
+
+def main() -> int:
+    """Run program and write a CSV memory dump."""
+    args = parse_args()
+    try:
+        program = Path(args.program).read_bytes()
+        machine = VirtualMachine(program)
+        machine.run()
+        write_csv(machine.memory, args.dump, args.start, args.end)
+    except (OSError, ValueError, IndexError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    print(f"Executed {machine.pc} bytes; dump: {args.dump}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
