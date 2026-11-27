@@ -44,10 +44,23 @@ python3 src/interpreter.py /tmp/copy.bin /tmp/memory.csv 100 102
 Этап 4 реализует побитовое XOR. Пример `examples/xor.json` вычисляет
 `85 XOR 170 = 255` и сохраняет результат по адресу 230.
 
-## Команды
+## Примеры и запуск
+
+`examples/vector_xor.json` загружает два вектора по восемь элементов,
+вычисляет XOR поэлементно и сохраняет ответ во второй вектор по адресам
+400–407. Три демонстрационные программы: `copy.json`, `xor.json` и
+`vector_xor.json`. Их CSV-дампы создаёт сценарий:
+
+```sh
+sh scripts/run_examples.sh
+```
 
 Требуется Python 3.10+. Тесты запускаются командой:
 
 ```powershell
 py -m unittest discover -s tests -v
 ```
+
+CLI-интерфейс ассемблера: `python3 src/assemble.py SOURCE.json OUTPUT.bin`
+(`--test` выводит байты). CLI интерпретатора:
+`python3 src/interpreter.py PROGRAM.bin DUMP.csv START END`.

@@ -1,0 +1,428 @@
+[
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 12
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 300
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 34
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 301
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 56
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 302
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 78
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 303
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 90
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 304
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 123
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 305
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 145
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 306
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 200
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 307
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 3
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 400
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 5
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 401
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 7
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 402
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 9
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 403
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 11
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 404
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 13
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 405
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 15
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 406
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 2,
+    "constant": 17
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 407
+  },
+  {
+    "op": "store_mem",
+    "source": 2,
+    "address_register": 3
+  },
+  {
+    "op": "load_const",
+    "register": 0,
+    "constant": 300
+  },
+  {
+    "op": "load_const",
+    "register": 4,
+    "constant": 400
+  },
+  {
+    "op": "read_mem",
+    "offset": 0,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 0
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 400
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 1,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 1
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 401
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 2,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 2
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 402
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 3,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 3
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 403
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 4,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 4
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 404
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 5,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 5
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 405
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 6,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 6
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 406
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  },
+  {
+    "op": "read_mem",
+    "offset": 7,
+    "destination": 1,
+    "base": 4
+  },
+  {
+    "op": "xor",
+    "base": 0,
+    "destination": 1,
+    "offset": 7
+  },
+  {
+    "op": "load_const",
+    "register": 3,
+    "constant": 407
+  },
+  {
+    "op": "store_mem",
+    "source": 1,
+    "address_register": 3
+  }
+]

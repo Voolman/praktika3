@@ -33,7 +33,7 @@ class VirtualMachine:
             self.registers[fields["C"]] ^= self.memory[address]
 
     def run(self) -> None:
-        """Decode and execute instructions until the input bytes are consumed."""
+        """Execute instructions until the input bytes are consumed."""
         while self.pc < len(self.program):
             fields, next_pc = decode_instruction(self.program, self.pc)
             operation = fields.pop("op")
