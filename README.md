@@ -34,8 +34,8 @@
 диапазон адресов:
 
 ```sh
-python3 src/assemble.py examples/copy.json /tmp/copy.bin
-python3 src/interpreter.py /tmp/copy.bin /tmp/memory.csv 100 102
+python3 .\src\assemble.py .\examples\copy.json .\copy.bin
+python3 .\src\interpreter.py .\copy.bin .\memory.csv 100 102
 ```
 
 Программа `examples/copy.json` демонстрирует копирование трёх значений из
@@ -43,6 +43,11 @@ python3 src/interpreter.py /tmp/copy.bin /tmp/memory.csv 100 102
 
 Этап 4 реализует побитовое XOR. Пример `examples/xor.json` вычисляет
 `85 XOR 170 = 255` и сохраняет результат по адресу 230.
+
+```sh
+py .\src\assemble.py .\examples\vector_xor.json .\vector_xor.bin
+py .\src\interpreter.py .\vector_xor.bin .\vector_xor.csv 400 407
+```
 
 ## Примеры и запуск
 
@@ -52,7 +57,8 @@ python3 src/interpreter.py /tmp/copy.bin /tmp/memory.csv 100 102
 `vector_xor.json`. Их CSV-дампы создаёт сценарий:
 
 ```sh
-sh scripts/run_examples.sh
+py .\src\assemble.py .\examples\xor.json .\xor.bin
+py .\src\interpreter.py .\xor.bin .\xor.csv 230 230
 ```
 
 Требуется Python 3.10+. Тесты запускаются командой:

@@ -44,14 +44,20 @@ class Instruction:
         return {"op": self.operation, **dict(self.operands)}
 
 
-def build_instruction(raw: object, index: int) -> Instruction:
-    """Validate one decoded JSON object and construct its instruction."""
+def _require_instruction(raw: object, index: int) -> dict:
+    """Return an instruction object or raise a readable validation error."""
     if not isinstance(raw, dict):
         raise ValueError(f"Instruction {index} must be a JSON object")
     operation = raw.get("op")
     if not isinstance(operation, str) or operation not in SPECS:
         message = f"Instruction {index}: unknown operation {operation!r}"
         raise ValueError(message)
+
+    return raw
+
+
+def _validate_fields(raw: dict, operation: str, index: int) -> None:
+    """Ensure the instruction has exactly the fields in its specification."""
     spec = SPECS[operation]
     expected = {name for name, _ in spec.fields} | {"op"}
     actual = set(raw)
@@ -60,6 +66,11 @@ def build_instruction(raw: object, index: int) -> Instruction:
         extra = sorted(actual - expected)
         message = f"Instruction {index} fields mismatch; "
         raise ValueError(message + f"missing={missing}, extra={extra}")
+
+
+def _read_operands(raw: dict, operation: str, index: int) -> tuple:
+    """Validate integer operands and return them in specification order."""
+    spec = SPECS[operation]
     operands = []
     for name, width in spec.fields:
         value = raw[name]
@@ -71,4 +82,15 @@ def build_instruction(raw: object, index: int) -> Instruction:
                 f"Instruction {index}: {name} must be in range 0..{maximum}"
             )
         operands.append((name, value))
-    return Instruction(operation, spec.opcode, tuple(operands), spec.size)
+
+    return tuple(operands)
+
+
+def build_instruction(raw: object, index: int) -> Instruction:
+    """Validate one decoded JSON object and construct its instruction."""
+    raw = _require_instruction(raw, index)
+    operation = raw["op"]
+    _validate_fields(raw, operation, index)
+    operands = _read_operands(raw, operation, index)
+    spec = SPECS[operation]
+    return Instruction(operation, spec.opcode, operands, spec.size)
