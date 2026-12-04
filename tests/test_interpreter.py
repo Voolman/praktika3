@@ -20,7 +20,18 @@ class InterpreterTests(unittest.TestCase):
         instructions = assemble(root / "examples" / "copy.json")
         machine = VirtualMachine(encode_program(instructions))
         machine.run()
-        self.assertEqual(machine.memory[100:103], [12, 34, 56])
+        self.assertEqual(machine.memory[200:203], [12, 34, 56])
+
+    def test_instruction_is_fetched_from_unified_memory(self):
+        root = Path(__file__).resolve().parents[1]
+        source = root / "examples" / "specification.json"
+        instruction = assemble(source)[0]
+        program = encode_program([instruction])
+        machine = VirtualMachine(program)
+        machine.memory[0] = 0x54
+        machine.run()
+        self.assertEqual(machine.registers[2], 615)
+        self.assertEqual(machine.registers[6], 0)
 
     def test_csv_dump_has_inclusive_range(self):
         machine = VirtualMachine(b"")

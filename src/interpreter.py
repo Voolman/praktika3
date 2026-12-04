@@ -5,7 +5,15 @@ import csv
 import sys
 from pathlib import Path
 
-from codec import decode_instruction
+from codec import (
+    MAX_BYTE_VALUE,
+    MIN_BYTE_VALUE,
+    decode_header,
+    decode_instruction,
+)
+
+
+MIN_MEMORY_ADDRESS = 0
 
 
 class VirtualMachine:
@@ -35,18 +43,28 @@ class VirtualMachine:
     def run(self) -> None:
         """Execute instructions until the input bytes are consumed."""
         while self.pc < len(self.program):
-            fields, next_pc = decode_instruction(self.program, self.pc)
+            first_byte = self.memory[self.pc]
+            if not MIN_BYTE_VALUE <= first_byte <= MAX_BYTE_VALUE:
+                raise ValueError("Instruction byte is outside the byte range")
+            _, size = decode_header(first_byte)
+            instruction = self.memory[self.pc:self.pc + size]
+            if any(
+                not MIN_BYTE_VALUE <= byte <= MAX_BYTE_VALUE
+                for byte in instruction
+            ):
+                raise ValueError("Instruction byte is outside the byte range")
+            fields, _ = decode_instruction(bytes(instruction), 0)
             operation = fields.pop("op")
             self.execute_one(operation, fields)
-            self.pc = next_pc
+            self.pc += size
 
 
 def write_csv(memory: list[int], path: str, start: int, end: int) -> None:
     """Write the inclusive selected memory range as address/value CSV."""
-    if start < 0 or end < start or end >= len(memory):
+    if start < MIN_MEMORY_ADDRESS or end < start or end >= len(memory):
         raise ValueError("Invalid dump range")
     with Path(path).open("w", newline="", encoding="utf-8") as output:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator="\n")
         writer.writerow(["address", "value"])
         writer.writerows((address, memory[address])
                          for address in range(start, end + 1))

@@ -5,6 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 
+MIN_OPERAND_VALUE = 0
+
+
 @dataclass(frozen=True)
 class OperationSpec:
     """Describe an instruction's opcode, field widths, and byte length."""
@@ -77,7 +80,7 @@ def _read_operands(raw: dict, operation: str, index: int) -> tuple:
         if isinstance(value, bool) or not isinstance(value, int):
             raise ValueError(f"Instruction {index}: {name} must be an integer")
         maximum = (1 << width) - 1
-        if value < 0 or value > maximum:
+        if value < MIN_OPERAND_VALUE or value > maximum:
             raise ValueError(
                 f"Instruction {index}: {name} must be in range 0..{maximum}"
             )

@@ -3,6 +3,10 @@
 from isa import Instruction, SPECS
 
 
+MIN_BYTE_VALUE = 0
+MAX_BYTE_VALUE = 255
+
+
 FIELD_SHIFTS = {
     "load_const": (5, 8),
     "read_mem": (5, 15, 18),

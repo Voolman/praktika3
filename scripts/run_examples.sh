@@ -6,7 +6,7 @@ mkdir -p "$OUT"
 python3 "$ROOT/src/assemble.py" "$ROOT/examples/copy.json" \
     "$OUT/copy.bin"
 python3 "$ROOT/src/interpreter.py" "$OUT/copy.bin" \
-    "$OUT/copy.csv" 100 102
+    "$OUT/copy.csv" 200 202
 python3 "$ROOT/src/assemble.py" "$ROOT/examples/xor.json" \
     "$OUT/xor.bin"
 python3 "$ROOT/src/interpreter.py" "$OUT/xor.bin" \
